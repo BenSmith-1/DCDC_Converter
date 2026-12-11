@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to lesson</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <a class="course-title" href="#/"></a>
+        <div class="progress" hidden>
+          <div class="progress-bar"><span></span></div>
+          <p class="progress-text"></p>
+        </div>
+      </div>
+      <nav class="lessons" aria-label="Lessons">
+        <ol class="lesson-list"></ol>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="content"></article>
+    <div class="lesson-end" aria-hidden="true"></div>
+  </main>
+
+  <script src="assets/marked.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
