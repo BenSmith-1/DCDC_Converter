@@ -1,10 +1,10 @@
-# Building a short course
+# DC-DC Step Down Converter Learning Materials
 
-A four-lesson walkthrough of this course template. Each lesson shows one feature and the Markdown that produces it, so you can copy what you need and then replace these lessons with your own.
+These materials are designed to take someone with a roughly A-level standard maths ability from a beginner in electrical circuits, to being able to understand and analyse the functions of a DC-DC step down converter.
+ 
+It should take roughly an hour of your time.
 
-It takes about 15 minutes.
-
-## Lessons
+## Sections
 
 1. [How this course works](lessons/01-how-it-works.md)
 2. [Adding video](lessons/02-video.md)
