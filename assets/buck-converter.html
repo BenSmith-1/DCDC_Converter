@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DC-DC Step Down (Buck) Converter</title>
+<style>
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 18px; color: #555; font-size: 0.95rem; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-weight: 600; font-size: 0.9rem; }
+  .field .row { display: flex; align-items: center; gap: 8px; }
+  input[type="number"] {
+    width: 90px;
+    padding: 6px 8px;
+    font-size: 1rem;
+    border: 1px solid #9fb3aa;
+    border-radius: 6px;
+  }
+  input[type="range"] { width: 180px; }
+
+  .result {
+    margin-left: auto;
+    background: #e8f4ee;
+    border: 1px solid #9fb3aa;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 1.1rem;
+  }
+  .result strong { font-size: 1.4rem; }
+  .warn { color: #b3261e; font-size: 0.85rem; min-height: 1.2em; margin: 4px 0 8px; }
+
+  svg { width: 100%; height: auto; display: block; color: #222; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 22px; fill: #222; }
+  svg .sub { font-size: 15px; }
+  svg .value { font-size: 17px; fill: #0b6b3a; font-weight: 600; }
+  svg .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+  svg .dot { fill: currentColor; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>DC-DC Step Down (Buck) Converter</h1>
+  <p class="sub">Change the input voltage or duty ratio. The output follows V<sub>out</sub> = D × V<sub>in</sub>.</p>
+
+  <div class="controls">
+    <div class="field">
+      <label for="vin">Input voltage V<sub>in</sub> (V)</label>
+      <div class="row">
+        <input type="number" id="vin" value="12" min="0" step="0.1" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="dutyNum">Duty ratio D (0 to 1)</label>
+      <div class="row">
+        <input type="number" id="dutyNum" value="0.5" min="0" max="1" step="0.01" />
+        <input type="range" id="dutyRange" value="0.5" min="0" max="1" step="0.01" />
+      </div>
+    </div>
+
+    <div class="result">
+      V<sub>out</sub> = D × V<sub>in</sub> = <strong id="voutText">6.00 V</strong>
+    </div>
+  </div>
+  <div class="warn" id="warn"></div>
+
+  <svg viewBox="0 0 760 380" role="img" aria-label="Buck converter circuit diagram">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="9" markerHeight="9" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+
+    <!-- Bottom rail -->
+    <path class="wire" d="M60 330 H650" />
+
+    <!-- Input source Vin (arrow pointing up) -->
+    <path class="wire" d="M60 330 V80" />
+    <path class="wire" d="M48 330 H72 M48 80 H72" />
+    <path class="wire" d="M40 300 V110" marker-end="url(#arrow)" />
+    <text x="8" y="212">V<tspan class="sub" dy="5">in</tspan></text>
+    <text id="vinLabel" class="value" x="8" y="245">12 V</text>
+
+    <!-- Top wire with IT arrow to the switch -->
+    <path class="wire" d="M60 80 H200" />
+    <path class="wire" d="M85 80 H135" marker-end="url(#arrow)" />
+    <text x="110" y="120">I<tspan class="sub" dy="5">T</tspan></text>
+
+    <!-- MOSFET switch -->
+    <path class="wire" d="M200 80 V108 H258 V80" />
+    <path class="wire" d="M185 124 H270" />
+    <path class="wire" d="M230 80 V104" marker-end="url(#arrow)" />
+    <path class="wire" d="M230 80 H360" />
+    <circle class="dot" cx="252" cy="80" r="4.5" />
+
+    <!-- Junction after the switch -->
+    <circle class="dot" cx="360" cy="80" r="5" />
+
+    <!-- Diode (cathode up) -->
+    <path class="wire" d="M360 80 V160" />
+    <path class="wire" d="M340 160 H380" style="stroke-width:4" />
+    <path class="wire" d="M360 165 L338 210 H382 Z" />
+    <path class="wire" d="M360 210 V330" />
+    <circle class="dot" cx="360" cy="330" r="5" />
+    <path class="wire" d="M360 290 V250" marker-end="url(#arrow)" />
+    <text x="318" y="285">I<tspan class="sub" dy="5">D</tspan></text>
+
+    <!-- Wire to inductor with IL arrow -->
+    <path class="wire" d="M360 80 H455" />
+    <path class="wire" d="M385 80 H430" marker-end="url(#arrow)" />
+    <text x="398" y="118">I<tspan class="sub" dy="5">L</tspan></text>
+
+    <!-- Inductor -->
+    <path class="wire" d="M455 80 A7.5 10 0 0 1 470 80 A7.5 10 0 0 1 485 80 A7.5 10 0 0 1 500 80 A7.5 10 0 0 1 515 80" />
+    <path class="wire" d="M515 80 H550" />
+    <text x="478" y="118">L</text>
+
+    <!-- VL arrow -->
+    <path class="wire" d="M515 48 H452" marker-end="url(#arrow)" />
+    <path class="wire" d="M517 40 V56" />
+    <text x="470" y="38">V<tspan class="sub" dy="5">L</tspan></text>
+
+    <!-- Output node -->
+    <circle class="dot" cx="550" cy="80" r="5" />
+
+    <!-- Capacitor -->
+    <path class="wire" d="M550 80 V178" />
+    <path class="wire" d="M522 178 H578" style="stroke-width:3" />
+    <path class="wire" d="M522 195 H578" style="stroke-width:3" />
+    <path class="wire" d="M550 195 V330" />
+    <circle class="dot" cx="550" cy="330" r="5" />
+    <text x="492" y="196">C</text>
+    <path class="wire" d="M550 235 V285" marker-end="url(#arrow)" />
+    <text x="508" y="282">I<tspan class="sub" dy="5">C</tspan></text>
+
+    <!-- Load resistor R -->
+    <path class="wire" d="M550 80 H650 V170" />
+    <path class="wire" d="M650 170 l-8 7 l16 10 l-16 10 l16 10 l-8 7" style="stroke-linejoin:miter" />
+    <path class="wire" d="M650 224 V330" />
+    <text x="610" y="212">R</text>
+
+    <!-- Output voltage arrow -->
+    <path class="wire" d="M690 330 V100" marker-end="url(#arrow)" />
+    <path class="wire" d="M678 330 H702 M678 80 H702" />
+    <text x="705" y="212">V<tspan class="sub" dy="5">o</tspan></text>
+    <text id="voLabel" class="value" x="705" y="245">6.00 V</text>
+  </svg>
+</div>
+
+<script>
+  const vinInput  = document.getElementById("vin");
+  const dutyNum   = document.getElementById("dutyNum");
+  const dutyRange = document.getElementById("dutyRange");
+  const voutText  = document.getElementById("voutText");
+  const vinLabel  = document.getElementById("vinLabel");
+  const voLabel   = document.getElementById("voLabel");
+  const warn      = document.getElementById("warn");
+
+  function update() {
+    const vin = parseFloat(vinInput.value);
+    const d   = parseFloat(dutyNum.value);
+
+    if (isNaN(vin) || isNaN(d)) {
+      voutText.textContent = "—";
+      voLabel.textContent = "—";
+      vinLabel.textContent = isNaN(vin) ? "—" : vin + " V";
+      warn.textContent = "Enter a number for both values.";
+      return;
+    }
+
+    let message = "";
+    if (vin < 0) message = "Input voltage should not be negative.";
+    if (d < 0 || d > 1) message = "Duty ratio must be between 0 and 1.";
+    warn.textContent = message;
+
+    // Vout = D * Vin (duty clamped to the valid range 0 to 1)
+    const dClamped = Math.min(Math.max(d, 0), 1);
+    const vout = dClamped * vin;
+
+    voutText.textContent = vout.toFixed(2) + " V";
+    voLabel.textContent  = vout.toFixed(2) + " V";
+    vinLabel.textContent = vin + " V";
+  }
+
+  // Keep the slider and the number box in sync
+  dutyNum.addEventListener("input", () => {
+    dutyRange.value = dutyNum.value;
+    update();
+  });
+  dutyRange.addEventListener("input", () => {
+    dutyNum.value = dutyRange.value;
+    update();
+  });
+  vinInput.addEventListener("input", update);
+
+  update();
+</script>
+</body>
+</html>
