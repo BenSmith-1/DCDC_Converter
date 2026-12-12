@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DC-DC Step Down (Buck) Converter</title>
+<title>DC-DC Step Down Converter</title>
 <style>
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -20,8 +20,8 @@
     padding: 20px 24px 24px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   }
-  h1 { font-size: 1.3rem; margin: 0 0 4px; }
-  p.sub { margin: 0 0 18px; color: #555; font-size: 0.95rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 18px; }
+  h2 { font-size: 1.05rem; margin: 26px 0 12px; }
 
   .controls {
     display: flex;
@@ -56,42 +56,56 @@
   svg { width: 100%; height: auto; display: block; color: #222; }
   svg text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 22px; fill: #222; }
   svg .sub { font-size: 15px; }
-  svg .value { font-size: 17px; fill: #0b6b3a; font-weight: 600; }
+  svg .label { font-weight: 700; }
+  svg .value { font-size: 17px; fill: #0b6b3a; font-weight: 400; }
   svg .wire { stroke: currentColor; stroke-width: 2; fill: none; }
   svg .dot { fill: currentColor; }
+
+  /* Waveform graph */
+  #graph text { font-size: 13px; fill: #444; }
+  #graph .grid { stroke: #e3e8e5; stroke-width: 1; }
+  #graph .axis { stroke: #555; stroke-width: 1.5; }
+  #graph .trace { stroke: #1769aa; stroke-width: 2.2; fill: none; stroke-linejoin: round; }
+  #graph .avglabel { fill: #0b6b3a; font-size: 14px; font-weight: 700; }
+  #graph .avg { stroke: #0b6b3a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>DC-DC Step Down (Buck) Converter</h1>
-  <p class="sub">Change the input voltage or duty ratio. The output follows V<sub>out</sub> = D × V<sub>in</sub>.</p>
+  <h1>DC-DC Step Down Converter</h1>
 
   <div class="controls">
     <div class="field">
       <label for="vin">Input voltage V<sub>in</sub> (V)</label>
       <div class="row">
-        <input type="number" id="vin" value="12" min="0" step="0.1" />
+        <input type="number" id="vin" value="48" min="0" step="0.1" />
       </div>
     </div>
 
     <div class="field">
       <label for="dutyNum">Duty ratio D (0 to 1)</label>
       <div class="row">
-        <input type="number" id="dutyNum" value="0.5" min="0" max="1" step="0.01" />
-        <input type="range" id="dutyRange" value="0.5" min="0" max="1" step="0.01" />
+        <input type="number" id="dutyNum" value="0.25" min="0" max="1" step="0.01" />
+        <input type="range" id="dutyRange" value="0.25" min="0" max="1" step="0.01" />
       </div>
     </div>
 
     <div class="result">
-      V<sub>out</sub> = D × V<sub>in</sub> = <strong id="voutText">6.00 V</strong>
+      V<sub>out</sub> = D × V<sub>in</sub> = <strong id="voutText">12.00 V</strong>
     </div>
   </div>
   <div class="warn" id="warn"></div>
 
-  <svg viewBox="0 0 760 380" role="img" aria-label="Buck converter circuit diagram">
+  <svg viewBox="-50 0 860 380" role="img" aria-label="Step down converter circuit diagram">
     <defs>
+      <!-- large arrowhead for currents and voltages -->
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
               markerWidth="9" markerHeight="9" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+      </marker>
+      <!-- small arrowhead for the MOSFET body terminal -->
+      <marker id="arrowSmall" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="5" markerHeight="5" orient="auto">
         <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
       </marker>
     </defs>
@@ -101,34 +115,43 @@
 
     <!-- Input source Vin (arrow pointing up) -->
     <path class="wire" d="M60 330 V80" />
-    <path class="wire" d="M48 330 H72 M48 80 H72" />
-    <path class="wire" d="M40 300 V110" marker-end="url(#arrow)" />
-    <text x="8" y="212">V<tspan class="sub" dy="5">in</tspan></text>
-    <text id="vinLabel" class="value" x="8" y="245">12 V</text>
+    <path class="wire" d="M36 330 V84" marker-end="url(#arrow)" />
+    <path class="wire" d="M24 330 H48" />
+    <text class="label" x="-40" y="212">V<tspan class="sub" dy="5">in</tspan></text>
+    <text id="vinLabel" class="value" x="-40" y="245">48 V</text>
 
-    <!-- Top wire with IT arrow to the switch -->
-    <path class="wire" d="M60 80 H200" />
+    <!-- Current IT flowing into the switch -->
     <path class="wire" d="M85 80 H135" marker-end="url(#arrow)" />
     <text x="110" y="120">I<tspan class="sub" dy="5">T</tspan></text>
 
-    <!-- MOSFET switch -->
-    <path class="wire" d="M200 80 V108 H258 V80" />
-    <path class="wire" d="M185 124 H270" />
-    <path class="wire" d="M230 80 V104" marker-end="url(#arrow)" />
+    <!-- N-channel enhancement MOSFET (drawn sideways) -->
+    <!-- drain: input wire turns down into the left end of the channel -->
+    <path class="wire" d="M60 80 H196 V108 H212" />
+    <!-- broken channel: middle segment -->
+    <path class="wire" d="M220 108 H240" />
+    <!-- source: right channel segment turns up to the top wire -->
+    <path class="wire" d="M248 108 H264 V80" />
+    <!-- body terminal with small arrow pointing into the channel -->
+    <path class="wire" d="M230 80 V108" marker-end="url(#arrowSmall)" />
+    <!-- body and source joined, continuing to the right -->
     <path class="wire" d="M230 80 H360" />
-    <circle class="dot" cx="252" cy="80" r="4.5" />
+    <circle class="dot" cx="264" cy="80" r="4.5" />
+    <!-- insulated gate plate with its terminal -->
+    <path class="wire" d="M190 121 H270 V146" />
+
+    <!-- Duty ratio label above the transistor -->
+    <text class="label" x="230" y="50" text-anchor="middle">D<tspan id="dLabel" class="value" dx="8">0.25</tspan></text>
 
     <!-- Junction after the switch -->
     <circle class="dot" cx="360" cy="80" r="5" />
 
-    <!-- Diode (cathode up) -->
+    <!-- Diode (cathode at the top) -->
     <path class="wire" d="M360 80 V160" />
     <path class="wire" d="M340 160 H380" style="stroke-width:4" />
     <path class="wire" d="M360 165 L338 210 H382 Z" />
     <path class="wire" d="M360 210 V330" />
     <circle class="dot" cx="360" cy="330" r="5" />
     <path class="wire" d="M360 290 V250" marker-end="url(#arrow)" />
-    <text x="318" y="285">I<tspan class="sub" dy="5">D</tspan></text>
 
     <!-- Wire to inductor with IL arrow -->
     <path class="wire" d="M360 80 H455" />
@@ -158,39 +181,100 @@
     <path class="wire" d="M550 235 V285" marker-end="url(#arrow)" />
     <text x="508" y="282">I<tspan class="sub" dy="5">C</tspan></text>
 
-    <!-- Load resistor R -->
-    <path class="wire" d="M550 80 H650 V170" />
-    <path class="wire" d="M650 170 l-8 7 l16 10 l-16 10 l16 10 l-8 7" style="stroke-linejoin:miter" />
-    <path class="wire" d="M650 224 V330" />
+    <!-- Load resistor R (one continuous path, joined to the wire below) -->
+    <path class="wire" d="M550 80 H650 V170 L642 177 L658 189 L642 201 L658 213 L650 220 V330" />
     <text x="610" y="212">R</text>
 
     <!-- Output voltage arrow -->
-    <path class="wire" d="M690 330 V100" marker-end="url(#arrow)" />
-    <path class="wire" d="M678 330 H702 M678 80 H702" />
-    <text x="705" y="212">V<tspan class="sub" dy="5">o</tspan></text>
-    <text id="voLabel" class="value" x="705" y="245">6.00 V</text>
+    <path class="wire" d="M690 330 V84" marker-end="url(#arrow)" />
+    <path class="wire" d="M678 330 H702" />
+    <text class="label" x="712" y="212">V<tspan class="sub" dy="5">o</tspan></text>
+    <text id="voLabel" class="value" x="712" y="245">12.00 V</text>
   </svg>
+
+  <h2>Output voltage waveform</h2>
+
+  <div class="controls">
+    <div class="field">
+      <label for="tIn">Switching period T (µs)</label>
+      <div class="row">
+        <input type="number" id="tIn" value="10" min="0" step="any" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lIn">Inductance L (µH)</label>
+      <div class="row">
+        <input type="number" id="lIn" value="10" min="0" step="any" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cIn">Capacitance C (µF)</label>
+      <div class="row">
+        <input type="number" id="cIn" value="10" min="0" step="any" />
+      </div>
+    </div>
+
+    <div class="result">
+      ΔV<sub>o</sub> = <strong id="rippleText">1.13 V</strong>
+    </div>
+  </div>
+  <div class="warn" id="warn2"></div>
+
+  <svg id="graph" viewBox="0 0 760 320" role="img" aria-label="Output voltage waveform with ripple"></svg>
 </div>
 
 <script>
   const vinInput  = document.getElementById("vin");
   const dutyNum   = document.getElementById("dutyNum");
   const dutyRange = document.getElementById("dutyRange");
+  const tInput    = document.getElementById("tIn");
+  const lInput    = document.getElementById("lIn");
+  const cInput    = document.getElementById("cIn");
   const voutText  = document.getElementById("voutText");
   const vinLabel  = document.getElementById("vinLabel");
   const voLabel   = document.getElementById("voLabel");
+  const dLabel    = document.getElementById("dLabel");
+  const rippleText = document.getElementById("rippleText");
   const warn      = document.getElementById("warn");
+  const warn2     = document.getElementById("warn2");
+  const graph     = document.getElementById("graph");
 
-  function update() {
+  // ---------- helpers ----------
+
+  // Round to a number of significant figures and drop trailing zeros
+  function fmtNum(x, sig) {
+    return String(Number(x.toPrecision(sig)));
+  }
+
+  function fmtRipple(v) {
+    if (v === 0) return "0 V";
+    return v >= 1 ? fmtNum(v, 3) + " V" : fmtNum(v * 1000, 3) + " mV";
+  }
+
+  // A "nice" tick spacing (1, 2, 5 x 10^n) giving roughly `target` ticks
+  function niceStep(range, target) {
+    const rough = range / target;
+    const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+    const norm = rough / mag;
+    const nice = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
+    return nice * mag;
+  }
+
+  // ---------- circuit readouts ----------
+
+  function updateCircuit() {
     const vin = parseFloat(vinInput.value);
     const d   = parseFloat(dutyNum.value);
 
     if (isNaN(vin) || isNaN(d)) {
       voutText.textContent = "—";
       voLabel.textContent = "—";
+      dLabel.textContent = isNaN(d) ? "—" : d;
       vinLabel.textContent = isNaN(vin) ? "—" : vin + " V";
       warn.textContent = "Enter a number for both values.";
-      return;
+      return null;
     }
 
     let message = "";
@@ -205,6 +289,143 @@
     voutText.textContent = vout.toFixed(2) + " V";
     voLabel.textContent  = vout.toFixed(2) + " V";
     vinLabel.textContent = vin + " V";
+    dLabel.textContent   = dClamped;
+
+    return { vin: vin, d: dClamped, vout: vout };
+  }
+
+  // ---------- waveform graph ----------
+
+  // Draws the output voltage over 5 switching periods and returns the
+  // peak-to-peak ripple from  dVo = Vo (1 - D) T^2 / (8 L C)
+  function drawGraph(vo, d, Tus, Luh, Cuf) {
+    const T = Tus * 1e-6;   // seconds
+    const L = Luh * 1e-6;   // henries
+    const C = Cuf * 1e-6;   // farads
+
+    // Peak-to-peak output voltage ripple (the equation)
+    const ripple = vo * (1 - d) * T * T / (8 * L * C);
+
+    // Waveform shape: the inductor current ripple is a triangle of size dI.
+    // The capacitor integrates it, giving a parabolic voltage ripple whose
+    // peak-to-peak value is dI*T/(8C), which equals the equation above.
+    const dI = vo * (1 - d) * T / L;
+    const qMean = dI * T * (1 - 2 * d) / 12;   // keeps the average at Vo
+
+    function rippleAt(phase) {                 // phase 0..1 within one period
+      const tau = phase * T;
+      const DT = d * T;
+      const off = (1 - d) * T;
+      let q;
+      if (tau < DT) {
+        q = -dI / 2 * tau + dI / (2 * DT) * tau * tau;      // switch on
+      } else {
+        const s = tau - DT;
+        q = dI / 2 * s - dI / (2 * off) * s * s;            // switch off
+      }
+      return (q - qMean) / C;
+    }
+
+    // Lowest and highest output voltage
+    const vmin = vo + (-dI * d * T / 8 - qMean) / C;
+    const vmax = vo + ( dI * (1 - d) * T / 8 - qMean) / C;
+
+    // Plot area inside the 760 x 320 drawing
+    const x0 = 62, x1 = 685, y0 = 34, y1 = 268;
+    const PERIODS = 5, PTS = 100, N = PERIODS * PTS;
+
+    // Scale the vertical axis so the whole waveform always fits
+    let lo = Math.min(0, vmin), hi = Math.max(0, vmax);
+    if (hi - lo < 1e-12) hi = lo + 1;
+    const range = hi - lo;
+    const padHi = hi + 0.1 * range;
+    const padLo = lo < 0 ? lo - 0.1 * range : 0;
+    const step = niceStep(padHi - padLo, 5);
+    const ymax = Math.ceil(padHi / step - 1e-9) * step;
+    const ymin = Math.floor(padLo / step + 1e-9) * step;
+    const dec = step >= 1 ? 0 : Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    const yPix = v => y1 - (v - ymin) / (ymax - ymin) * (y1 - y0);
+
+    let s = "";
+
+    // Horizontal grid lines and voltage labels
+    const nTicks = Math.round((ymax - ymin) / step);
+    for (let k = 0; k <= nTicks; k++) {
+      const v = ymin + k * step;
+      const y = yPix(v).toFixed(1);
+      s += `<line class="grid" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" />`;
+      s += `<text x="${x0 - 8}" y="${(yPix(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(dec)}</text>`;
+    }
+
+    // Vertical grid lines and time labels, one per switching period
+    for (let k = 0; k <= PERIODS; k++) {
+      const x = x0 + k * (x1 - x0) / PERIODS;
+      s += `<line class="grid" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y0}" y2="${y1}" />`;
+      s += `<text x="${x.toFixed(1)}" y="${y1 + 18}" text-anchor="middle">${fmtNum(k * Tus, 4)}</text>`;
+    }
+
+    // Axes and titles
+    s += `<line class="axis" x1="${x0}" x2="${x0}" y1="${y0}" y2="${y1}" />`;
+    s += `<line class="axis" x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" />`;
+    s += `<text x="${(x0 + x1) / 2}" y="308" text-anchor="middle">Time (µs)</text>`;
+    s += `<text transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Output voltage (V)</text>`;
+
+    // Average output voltage (dashed)
+    const yAvg = yPix(vo).toFixed(1);
+    s += `<line class="avg" x1="${x0}" x2="${x1}" y1="${yAvg}" y2="${yAvg}" />`;
+    s += `<text class="avglabel" x="${x1 + 8}" y="${(yPix(vo) + 5).toFixed(1)}">${vo.toFixed(2)} V</text>`;
+
+    // The waveform itself
+    let pathD = "";
+    for (let i = 0; i <= N; i++) {
+      const phase = (i % PTS) / PTS;
+      const v = vo + rippleAt(phase);
+      const x = x0 + (i / N) * (x1 - x0);
+      pathD += (i ? "L" : "M") + x.toFixed(1) + " " + yPix(v).toFixed(1) + " ";
+    }
+    s += `<path class="trace" d="${pathD}" />`;
+
+    // Legend
+    s += `<line class="trace" x1="400" x2="426" y1="16" y2="16" />`;
+    s += `<text x="432" y="20">Output voltage</text>`;
+    s += `<line class="avg" x1="545" x2="571" y1="16" y2="16" />`;
+    s += `<text x="577" y="20">Average output voltage</text>`;
+
+    graph.innerHTML = s;
+    return ripple;
+  }
+
+  function clearGraph() {
+    graph.innerHTML = "";
+    rippleText.textContent = "—";
+  }
+
+  function updateGraph(model) {
+    warn2.textContent = "";
+
+    if (!model) { clearGraph(); return; }
+
+    const Tus = parseFloat(tInput.value);
+    const Luh = parseFloat(lInput.value);
+    const Cuf = parseFloat(cInput.value);
+
+    if (!(Tus > 0) || !(Luh > 0) || !(Cuf > 0)) {
+      clearGraph();
+      warn2.textContent = "T, L and C must all be positive numbers.";
+      return;
+    }
+    if (model.vin < 0) {
+      clearGraph();
+      warn2.textContent = "Use a non-negative input voltage to see the waveform.";
+      return;
+    }
+
+    const ripple = drawGraph(model.vout, model.d, Tus, Luh, Cuf);
+    rippleText.textContent = fmtRipple(ripple);
+  }
+
+  function update() {
+    updateGraph(updateCircuit());
   }
 
   // Keep the slider and the number box in sync
@@ -217,6 +438,9 @@
     update();
   });
   vinInput.addEventListener("input", update);
+  tInput.addEventListener("input", update);
+  lInput.addEventListener("input", update);
+  cInput.addEventListener("input", update);
 
   update();
 </script>
