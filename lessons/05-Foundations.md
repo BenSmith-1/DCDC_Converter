@@ -14,4 +14,4 @@ The following video gives a brief run-through of the basic knowledge of electric
 
 This simple circuit can easily step voltage down to a lower level, so what's the problem?
 
-![Voltage Divider Circuit](/images/Smiley/smiley.jpg)
+![Voltage Divider Circuit](https://youtu.be/_3zjwlRuHUg)
