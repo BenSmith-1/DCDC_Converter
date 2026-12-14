@@ -1,6 +1,6 @@
 # Reducing the Output Voltage Ripple
 
-The converter that we built showed that its output voltage changes constantly. This is a terrible feature if we want a smooth, constant voltage. 
+Our analysis of the converter we built showed its output voltage changes constantly. This is a terrible feature if we want a smooth, constant voltage. 
 
 So, how can we solve this problem? 
 

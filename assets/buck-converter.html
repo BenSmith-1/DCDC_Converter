@@ -66,7 +66,6 @@
   #graph .grid { stroke: #e3e8e5; stroke-width: 1; }
   #graph .axis { stroke: #555; stroke-width: 1.5; }
   #graph .trace { stroke: #1769aa; stroke-width: 2.2; fill: none; stroke-linejoin: round; }
-  #graph .avglabel { fill: #0b6b3a; font-size: 14px; font-weight: 700; }
   #graph .avg { stroke: #0b6b3a; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
 </style>
 </head>
@@ -331,7 +330,7 @@
     const vmax = vo + ( dI * (1 - d) * T / 8 - qMean) / C;
 
     // Plot area inside the 760 x 320 drawing
-    const x0 = 62, x1 = 685, y0 = 34, y1 = 268;
+    const x0 = 62, x1 = 740, y0 = 34, y1 = 268;
     const PERIODS = 5, PTS = 100, N = PERIODS * PTS;
 
     // Scale the vertical axis so the whole waveform always fits
@@ -373,7 +372,6 @@
     // Average output voltage (dashed)
     const yAvg = yPix(vo).toFixed(1);
     s += `<line class="avg" x1="${x0}" x2="${x1}" y1="${yAvg}" y2="${yAvg}" />`;
-    s += `<text class="avglabel" x="${x1 + 8}" y="${(yPix(vo) + 5).toFixed(1)}">${vo.toFixed(2)} V</text>`;
 
     // The waveform itself
     let pathD = "";
