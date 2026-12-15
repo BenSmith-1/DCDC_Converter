@@ -7,3 +7,6 @@ So, how can we solve this problem?
 Let's add a capacitor to the circuit.
 
 ![Reducing Ripple Voltage](https://youtu.be/8zXbPHEIuLA)
+
+
+![Ripple Voltage Problem](https://youtu.be/r74X0d_oKS4)
