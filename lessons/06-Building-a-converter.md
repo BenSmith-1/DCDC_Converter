@@ -9,7 +9,7 @@ let's build a DC-DC step down converter, step by step. We'll start simply, with 
 
 **Problems with ripple voltage**
 
-<iframe src="assets/buck-converter_no_capacitor.html" width="100%" height="720" style="border:0;" title="Buck converter model"></iframe>
+<iframe src="assets/buck_converter_no_capacitor.html" width="100%" height="720" style="border:0;" title="Buck converter model"></iframe>
 
 A ripple in the output voltage of a converter can cause many problems, logic errors in a micro controller, or fluctuations in torque in a motor. For phone chargers, there are optimal charging voltages and ripple voltage will result in the voltage being delivered to the phone to be consistently suboptimal.
 
