@@ -6,15 +6,13 @@ We know the ripple in output voltage is problematic for our converter but how do
 
 Let's add a capacitor to the circuit.
 
-![Reducing Ripple Voltage](https://youtu.be/8zXbPHEIuLA)
-Link: https://youtu.be/8zXbPHEIuLA
+![Link: https://youtu.be/8zXbPHEIuLA](https://youtu.be/8zXbPHEIuLA)
 
 **Ripple Voltage Worked Solution**
 
 Watch the video below to find a reasonable value for voltage ripple, all from the addition of a capacitor!
 
-![Ripple Voltage Problem](https://youtu.be/r74X0d_oKS4)
-Link: https://youtu.be/r74X0d_oKS4
+![Link: https://youtu.be/r74X0d_oKS4](https://youtu.be/r74X0d_oKS4)
 
 **Can you remember the layout of the converter?**
 

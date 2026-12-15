@@ -4,8 +4,7 @@
 
 You may have noticed which parameter changes Vo whilst investigating the converter without a capacitor, watch the following video to see how this can be derived and how to select a specific output voltage.
 
-![Selecting Output Voltage](https://youtu.be/C8S07yn_sI8)
-Link: https://youtu.be/C8S07yn_sI8
+![Link: https://youtu.be/C8S07yn_sI8](https://youtu.be/C8S07yn_sI8)
 
 **Can you remember some past derivations?**
 
