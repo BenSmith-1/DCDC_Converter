@@ -4,8 +4,12 @@ Play around with this model of a DC-DC Converter, investigate how the output vol
 
 Scroll down to view the Vo waveform.
 
-<iframe src="assets/buck-converter.html" width="100%" height="1000" style="border:0;" title="Buck converter model"></iframe>
+<iframe src="assets/buck-converter.html" width="100%" height="1030" style="border:0;" title="Buck converter model"></iframe>
 
 >[!NOTE]
 > Notice how T, L and C don't affect the value of Vo!
 > How could you have known this was to be expected? Hint: Check equation (19) in the notes.
+
+**End of Learning Material**
+
+Thank you for taking the time to use this resource on DC-DC step down converters, I hope it was both informative and interesting!

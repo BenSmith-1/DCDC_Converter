@@ -21,4 +21,4 @@ You may have found that to reduce the ripple voltage whilst maintaining a desire
 
 However low values of T result in higher power losses in the transistor, thus less efficiency. Also, the inductor is one of the highest volume components in a converter, increasing L also means increasing the size of the inductor more than is reasonable.
 
-Luckily we know we have the capacitor left to implement into the circuit.Let's see how we can use it to solve this problem in the next section.
+Luckily we know we have the capacitor left to implement into the circuit. Let's see how we can use it to solve this problem in the next section.

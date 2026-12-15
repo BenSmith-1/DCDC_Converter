@@ -16,4 +16,4 @@ Watch the video below to find a reasonable value for voltage ripple, all from th
 
 **Can you remember the layout of the converter?**
 
-Now try drawing a DC-DC Converter from scratch. If you can't do it from memory, rewatch the video or check the notes to see what you might be forgetting.
+Try drawing a DC-DC Converter from scratch. If you can't do it from memory, rewatch the video or check the notes to see what you might be forgetting.
