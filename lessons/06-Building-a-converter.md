@@ -13,7 +13,7 @@ A ripple in the output voltage of a converter can cause many problems, logic err
 
 Play around with the parameters of the converter we've assembled so far below. Try to minimize ripple voltage as a percentage of output voltage whilst maintain a 12 V output. Which parameters do you need to change to make this happen?
 
-<iframe src="assets/buck_converter_no_capacitor.html" width="100%" height="720" style="border:0;" title="Buck converter model"></iframe>
+<iframe src="assets/buck_converter_no_capacitor.html" width="100%" height="1300" style="border:0;" title="Buck converter without an output capacitor"></iframe>
 
 **What does this show?**
 
