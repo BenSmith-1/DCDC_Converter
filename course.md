@@ -1,10 +1,14 @@
-# DC-DC Step Down Converter Learning Materials
+# DC-DC Step Down Converter Learning Material
 
 These materials are designed to take someone with a roughly A-level standard maths ability from a beginner in electrical circuits, to being able to understand and analyse the functions of a DC-DC step down converter. 
 
-Please read the descriptions of the videos, before watching them, then attempt any questions provided. Afterwards, move on to the next section of the materials.
+Watch the videos provided and attempt questions or activities included to strengthen your understanding.
 
 It should take roughly an hour of your time.
+
+Notes are provided to complement the material, they aren't mandatory to read through but might provide clarification on more complex concepts, if some videos are harder to understand.
+
+Notes: [Download the buck converter notes (PDF)](assets/Notes.pdf)
 
 Subsections of the materials are listed below, but can be navigated through the bar at the top of the page.
 
