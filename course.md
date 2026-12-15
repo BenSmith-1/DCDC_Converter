@@ -17,5 +17,6 @@ Subsections of the materials are listed below, but can be navigated through the 
 5. [Foundations](lessons/05-Foundations.md)
 6. [Building a Converter](lessons/06-Building-a-converter.md)
 7. [Reducing Ripple Voltage](lessons/07-Reducing-ripple-voltage.md)
-8. [Converter model](lessons/08-Converter.md)
+8. [Selecting Output Voltage](lessons/08-Selecting-output-voltage.md)
+9. [Converter model](lessons/09-Converter.md)
 
