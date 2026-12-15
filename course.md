@@ -10,13 +10,9 @@ Subsections of the materials are listed below, but can be navigated through the 
 
 ## Sections
 
-1. [How this course works](lessons/01-how-it-works.md)
-2. [Adding video](lessons/02-video.md)
-3. [Writing questions](lessons/03-questions.md)
-4. [Publishing on GitHub Pages](lessons/04-publishing.md)
-5. [Foundations](lessons/05-Foundations.md)
-6. [Building a Converter](lessons/06-Building-a-converter.md)
-7. [Reducing Ripple Voltage](lessons/07-Reducing-ripple-voltage.md)
-8. [Selecting Output Voltage](lessons/08-Selecting-output-voltage.md)
-9. [Converter model](lessons/09-Converter.md)
+1. [Foundations](lessons/05-Foundations.md)
+2. [Building a Converter](lessons/06-Building-a-converter.md)
+3. [Reducing Ripple Voltage](lessons/07-Reducing-ripple-voltage.md)
+4. [Selecting Output Voltage](lessons/08-Selecting-output-voltage.md)
+5. [Converter model](lessons/09-Converter.md)
 
