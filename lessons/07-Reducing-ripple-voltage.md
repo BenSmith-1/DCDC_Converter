@@ -6,4 +6,4 @@ So, how can we solve this problem?
 
 Let's add a capacitor to the circuit.
 
-![Reducing Ripple Voltage](https://www.youtube.com/watch?v=pNKYSKU8ApE)
+![Reducing Ripple Voltage](https://youtu.be/8zXbPHEIuLA)
