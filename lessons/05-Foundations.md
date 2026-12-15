@@ -8,7 +8,7 @@ The following video gives a brief run-through of the basic knowledge of electric
 >[!NOTE]
 >If you are already confident with basic circuit analysis, feel free to skip to the next video.
 
-![FPL Content](https://youtu.be/mGje77JlO18)
+![Required Knowledge](https://youtu.be/mGje77JlO18)
 
 **Voltage Divider Circuit**
 
