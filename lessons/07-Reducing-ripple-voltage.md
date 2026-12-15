@@ -10,3 +10,5 @@ Let's add a capacitor to the circuit.
 
 
 ![Ripple Voltage Problem](https://youtu.be/r74X0d_oKS4)
+
+Try drawing a DC-DC Converter from scratch. If you can't do it from memory, rewatch the video or check the notes to see what you missed.

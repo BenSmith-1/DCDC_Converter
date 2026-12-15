@@ -3,6 +3,7 @@
 This section introduces beginner-level circuit analysis, before analysing a voltage divider circuit.
 
 **Foundational Required Knowledge**
+
 The following video gives a brief run-through of the basic knowledge of electrical circuits needed to understand how a DC-DC Converter functions.
 
 >[!NOTE]
