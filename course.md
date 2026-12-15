@@ -8,7 +8,7 @@ It should take roughly an hour of your time.
 
 Notes are provided to complement the material, they aren't mandatory to read through but might provide clarification on more complex concepts, if some videos are harder to understand.
 
-Notes: [(PDF)](assets/Notes.pdf)
+Notes: [(PDF)](assets/DC-DC_Converter_Learning_Materials_Notes.pdf)
 
 Subsections of the materials are listed below, but can be navigated through the bar at the top of the page.
 
