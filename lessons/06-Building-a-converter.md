@@ -6,6 +6,7 @@ let's build a DC-DC step down converter, step by step. We'll start simply, with 
 > The notation for output voltage, Vo and Vout are used interchangeably in these materials.
 
 ![Building a DC-DC Step Down Converter](https://youtu.be/McpbTGCGDYs)
+Link: https://youtu.be/McpbTGCGDYs
 
 **Problems with ripple voltage**
 

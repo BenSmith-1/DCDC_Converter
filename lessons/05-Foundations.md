@@ -10,9 +10,11 @@ The following video gives a brief run-through of the basic knowledge of electric
 >If you are already confident with basic circuit analysis, feel free to skip to the next video.
 
 ![Required Knowledge](https://youtu.be/mGje77JlO18)
+Link: https://youtu.be/mGje77JlO18
 
 **Voltage Divider Circuit**
 
 This simple circuit can easily step voltage down to a lower level, so what's the problem?
 
 ![Voltage Divider Circuit](https://youtu.be/_3zjwlRuHUg)
+Link: https://youtu.be/_3zjwlRuHUg
