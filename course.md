@@ -1,6 +1,6 @@
 # DC-DC Step Down Converter Learning Material
 
-These materials are designed to take someone with a roughly A-level standard maths ability from a beginner in electrical circuits, to being able to understand and analyse the functions of a DC-DC step down converter. 
+These materials are designed to take someone with a roughly A-level standard maths ability from a beginner in electrical circuitry, to being able to understand and analyse the functions of a DC-DC step down converter. 
 
 Watch the videos provided and attempt questions or activities included to strengthen your understanding.
 
