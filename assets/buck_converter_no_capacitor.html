@@ -423,6 +423,23 @@
   rInput.addEventListener("input", update);
 
   update();
+
+  // When this page is shown in an iframe on the same site, make the iframe
+  // exactly as tall as the content so the lesson page scrolls normally.
+  (function fitFrame() {
+    try {
+      const frame = window.frameElement;
+      if (!frame) return;
+      const resize = () => {
+        frame.style.height = (document.body.scrollHeight + 4) + "px";
+      };
+      resize();
+      new ResizeObserver(resize).observe(document.body);
+      window.addEventListener("load", resize);
+    } catch (e) {
+      /* different origin or opened as a local file: keep the iframe's own height */
+    }
+  })();
 </script>
 </body>
 </html>
