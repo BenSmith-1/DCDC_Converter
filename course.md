@@ -15,4 +15,3 @@ Subsections of the materials are listed below, but can be navigated through the 
 3. [Reducing Ripple Voltage](lessons/07-Reducing-ripple-voltage.md)
 4. [Selecting Output Voltage](lessons/08-Selecting-output-voltage.md)
 5. [Converter model](lessons/09-Converter.md)
-
