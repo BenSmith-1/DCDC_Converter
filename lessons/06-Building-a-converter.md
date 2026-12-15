@@ -1,6 +1,6 @@
 # Building a DC-DC Step Down Converter
 
-let's build a DC-DC step down converter, step by step. We'll start simply, with a voltage source connected to a load resistor.
+Let's build a DC-DC step down converter, step by step. We'll start simply, with a voltage source connected to a load resistor.
 
 >[!NOTE]
 > The notation for output voltage, Vo and Vout are used interchangeably in these materials.
