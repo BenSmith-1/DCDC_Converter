@@ -9,7 +9,7 @@ Let's build a DC-DC step down converter, step by step. We'll start simply, with 
 
 **Problems with ripple voltage**
 
-A ripple in the output voltage of a converter can cause many problems, logic errors in a micro controller, or fluctuations in torque in a motor. For phone chargers, there are optimal charging voltages and ripple voltage will result in the voltage being delivered to the phone to be consistently suboptimal.
+A ripple in the output voltage of a converter can cause many problems, for example, logic errors in a micro controller or fluctuations in torque in a motor. For phone chargers, there are optimal charging voltages and ripple voltage will result in the voltage being delivered to the phone to be consistently suboptimal.
 
 Play around with the parameters of the converter we've assembled so far below. Try to minimize ripple voltage as a percentage of output voltage whilst maintain a 12 V output. Which parameters do you need to change to make this happen?
 
