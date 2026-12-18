@@ -8,7 +8,7 @@ You may have noticed which parameter changes V<sub>o</sub> whilst investigating 
 
 **Understanding the main components' purposes**
 
-So, put simply, the inductor keeps a steady current flowing to the load, the capacitor maintains a stable voltage at the load and the duty ratio of the transistor decides how much voltage is across the load!
+So, put simply, the inductor keeps a steady current flowing to the load, the duty ratio of the transistor decides how much voltage is across the load and the capacitor keeps that voltage stable!
 
 **Can you remember some past derivations?**
 
