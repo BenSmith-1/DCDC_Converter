@@ -1,6 +1,6 @@
 # Selecting Output Voltage
 
-**How do we design a converter to get the desired Vo?**
+**How do we design a converter to get the desired V<sub>o</sub>?**
 
 You may have noticed which parameter changes V<sub>o</sub> whilst investigating the converter without a capacitor, watch the following video to see how this can be derived and how to select a specific output voltage.
 
@@ -8,11 +8,11 @@ You may have noticed which parameter changes V<sub>o</sub> whilst investigating 
 
 **Can you remember some past derivations?**
 
-Before moving to the last section, try and derive the formula for Vo from memory. (Use the rise and fall of inductor ripple currents to help you). 
+Before moving to the last section, try and derive the formula for V<sub>o</sub> from memory. (Use the rise and fall of inductor ripple currents to help you). 
 
 If you get stuck, you can look at the notes for a quick reminder.
 
-If you find this easy, try deriving the formula for output voltage ripple. (You may want to sketch a waveform of Ic to help).
+If you find this easy, try deriving the formula for output voltage ripple. (You may want to sketch a waveform of I<sub>c</sub> to help).
 
 **What next?**
 

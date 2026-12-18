@@ -1,13 +1,13 @@
 **DC-DC Step Down Converter Model**
 
-Play around with this model of a DC-DC Converter, investigate how the output voltage and output voltage ripple are affected by different values of Vin, D, T, L and C.
+Play around with this model of a DC-DC Converter, investigate how the output voltage and output voltage ripple are affected by different values of V<sub>in</sub>, D, T, L and C.
 
 Scroll down to view the Vo waveform.
 
 <iframe src="assets/buck-converter.html" width="100%" height="1030" style="border:0;" title="Buck converter model"></iframe>
 
 >[!NOTE]
-> Notice how T, L and C don't affect the value of Vo!
+> Notice how T, L and C don't affect the value of V<sub>o</sub>!
 > How could you have known this was to be expected? Hint: Check equation (19) in the notes.
 
 **End of Learning Material**
