@@ -2,7 +2,7 @@
 
 **How do we design a converter to get the desired Vo?**
 
-You may have noticed which parameter changes Vo whilst investigating the converter without a capacitor, watch the following video to see how this can be derived and how to select a specific output voltage.
+You may have noticed which parameter changes V<sub>o</sub> whilst investigating the converter without a capacitor, watch the following video to see how this can be derived and how to select a specific output voltage.
 
 ![Link: https://youtu.be/C8S07yn_sI8](https://youtu.be/C8S07yn_sI8)
 
