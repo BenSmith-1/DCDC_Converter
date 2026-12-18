@@ -3,7 +3,7 @@
 Let's build a DC-DC step down converter, step by step. We'll start simply, with a voltage source connected to a load resistor.
 
 >[!NOTE]
-> The notation for output voltage, Vo and Vout are used interchangeably in these materials.
+> The notation for output voltage, V<sub>o</sub> and V<sub>out</sub> are used interchangeably in these materials.
 
 ![Link: https://youtu.be/McpbTGCGDYs](https://youtu.be/McpbTGCGDYs)
 
