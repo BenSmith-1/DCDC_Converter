@@ -12,6 +12,6 @@ Scroll down to view the Vo waveform.
 
 **End of Learning Material**
 
-These materials should have brought you to a level of understanding where you can understand the functionality of a simple DC-DC converter, you should be able to sketch some waveforms associated with the converter and as a result be able to derive V<sub>o</sub>,ΔV<sub>o</sub> and V<sub>o</sub>/V<sub>in</sub>
+These materials should have brought you to a level of understanding where you can understand the functionality of a simple DC-DC converter. With some practice, you should be able to sketch some waveforms associated with the converter and as a result be able to derive V<sub>o</sub>, ΔV<sub>o</sub> and V<sub>o</sub>/V<sub>in</sub>
 
 Thank you for taking the time to use this resource on DC-DC step down converters, I hope it was both informative and interesting!
